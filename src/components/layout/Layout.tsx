@@ -1,12 +1,24 @@
-import type { ReactNode } from 'react';
+import { lazy, Suspense, type ReactNode } from 'react';
 import Navbar from './Navbar';
 import Footer from './Footer';
 
-export default function Layout({ children }: { children: ReactNode }) {
+const InternetGlobeBackground = lazy(() => import('../ui/InternetGlobeBackground'));
+
+interface LayoutProps {
+  children: ReactNode;
+  focusedHubId?: string | null;
+}
+
+export default function Layout({ children, focusedHubId = null }: LayoutProps) {
   return (
-    <div className="relative min-h-[100svh] flex flex-col bg-[#050810] text-[#F0F4FA]">
+    <div className="relative min-h-[100svh] flex flex-col text-[#F0F4FA]">
+      {/* Persistent full-site 3D WebGL Internet Globe & particle backdrop */}
+      <Suspense fallback={<div className="fixed inset-0 z-0 bg-[#050810]" aria-hidden="true" />}>
+        <InternetGlobeBackground focusedHubId={focusedHubId} />
+      </Suspense>
+
       <Navbar />
-      <main id="main-content" className="relative flex-1">
+      <main id="main-content" className="relative z-10 flex-1">
         {children}
       </main>
       <Footer />

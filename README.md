@@ -2,7 +2,7 @@
 
 Portfolio personnel de Mohamed Faye : développeur full-stack, étudiant en cycle ingénieur (DIC1 Informatique) à l’ESP de Dakar.
 
-React 19, Vite 6, TypeScript, Tailwind CSS 4, Motion, Three.js (verre optique `RoomEnvironment` et particules GLSL). Site statique en français, thème sombre.
+React 19, Vite 6, TypeScript, Tailwind CSS 4, Motion, Three.js (globe Internet 3D continu en arrière-plan, continents Natural Earth, arcs lumineux depuis Dakar et champ de particules GLSL). Site statique en français, thème sombre.
 
 En ligne : https://mohamed-faye-portfolio.vercel.app/
 Version créative 3D : https://mohamed-faye-creative.vercel.app/

@@ -1,11 +1,9 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
-import { ArrowRight, Download, Github, Layers, Linkedin, MapPin } from 'lucide-react';
+import { ArrowRight, Download, Github, Globe2, Linkedin, MapPin } from 'lucide-react';
 import TiltFrame3D from '../ui/TiltFrame3D';
-import { STACK_LAYERS } from '../../data/stackLayers';
+import { FEATURED_HUBS } from '../../data/globeHubs';
 import { profile } from '../../data/profile';
-
-const OpticalGlassStage3D = lazy(() => import('../ui/OpticalGlassStage3D'));
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
@@ -19,13 +17,16 @@ function formatDakarClock(date: Date): string {
   }).format(date);
 }
 
-export default function Hero() {
+interface HeroProps {
+  focusedHubId?: string | null;
+  onFocusHub?: (id: string | null) => void;
+}
+
+export default function Hero({ focusedHubId = null, onFocusHub }: HeroProps) {
   const reduce = useReducedMotion();
   const [clock, setClock] = useState(() => formatDakarClock(new Date()));
-  const [activeLayer, setActiveLayer] = useState<number | null>(null);
 
   const { scrollY } = useScroll();
-  // Subtle kinetic vertical parallax
   const textY = useTransform(scrollY, [0, 700], [0, -44]);
   const portraitY = useTransform(scrollY, [0, 700], [0, 32]);
 
@@ -37,38 +38,17 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-[#050810]"
+      className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden"
     >
-      {/* Real-time Physically-Based 3D Full-Stack Architecture (React -> NestJS -> PostgreSQL -> Docker) */}
-      <div className="absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              'radial-gradient(58% 52% at 62% 44%, rgba(37, 99, 235, 0.20) 0%, rgba(14, 165, 233, 0.08) 40%, rgba(5, 8, 16, 0) 74%)',
-          }}
-        />
-        <Suspense fallback={null}>
-          <OpticalGlassStage3D className="absolute inset-0 h-full w-full" activeLayer={activeLayer} />
-        </Suspense>
-
-        {/* Cubic-eased vertical scrim melting seamlessly into #050810 */}
-        <div
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              'linear-gradient(180deg, rgba(5,8,16,0.58) 0%, rgba(5,8,16,0.34) 14%, rgba(5,8,16,0.14) 32%, rgba(5,8,16,0.12) 55%, rgba(5,8,16,0.44) 74%, rgba(5,8,16,0.82) 88%, rgba(5,8,16,0.96) 96%, #050810 100%)',
-          }}
-        />
-        {/* Cubic-eased left readability cushion (reinforced on mobile over 3D architecture) */}
-        <div
-          className="pointer-events-none absolute inset-0 bg-[#050810]/45 lg:bg-transparent"
-          style={{
-            backgroundImage:
-              'linear-gradient(90deg, rgba(5,8,16,0.86) 0%, rgba(5,8,16,0.72) 18%, rgba(5,8,16,0.42) 40%, rgba(5,8,16,0.12) 66%, rgba(5,8,16,0.03) 100%)',
-          }}
-        />
-      </div>
+      {/* Subtle left-side readability cushion over the full-site 3D Internet Globe */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0"
+        style={{
+          background:
+            'linear-gradient(90deg, rgba(5,8,16,0.72) 0%, rgba(5,8,16,0.48) 22%, rgba(5,8,16,0.08) 44%, rgba(5,8,16,0) 64%)',
+        }}
+      />
 
       {/* Top Editorial Context Line */}
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pt-22 sm:px-6 sm:pt-24 lg:px-8">
@@ -237,38 +217,37 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Bottom Interactive 3D Architecture Control Bar + Scroll Cue */}
+      {/* Bottom Interactive Global Network Hub Selector + Scroll Cue */}
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pb-6 sm:px-6 sm:pb-8 lg:px-8">
         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-4">
-          {/* Interactive Stack Layer Explorer (directly elevates & illuminates the matching 3D glass slab) */}
           <div
             className="flex flex-wrap items-center gap-2"
-            onMouseLeave={() => setActiveLayer(null)}
+            onMouseLeave={() => onFocusHub?.(null)}
           >
             <span className="inline-flex items-center gap-1.5 font-mono-code text-[11px] font-medium text-[#93A2B8] mr-1">
-              <Layers className="h-3.5 w-3.5 text-[#38BDF8]" aria-hidden="true" />
-              <span>Stack 3D :</span>
+              <Globe2 className="h-3.5 w-3.5 text-[#38BDF8]" aria-hidden="true" />
+              <span>Réseau mondial :</span>
             </span>
-            {STACK_LAYERS.map((layer) => {
-              const isSelected = activeLayer === layer.id;
+            {FEATURED_HUBS.map((hub) => {
+              const isSelected = focusedHubId === hub.id;
               return (
                 <button
-                  key={layer.id}
+                  key={hub.id}
                   type="button"
-                  onMouseEnter={() => setActiveLayer(layer.id)}
-                  onFocus={() => setActiveLayer(layer.id)}
-                  onClick={() =>
-                    setActiveLayer((prev) => (prev === layer.id ? null : layer.id))
-                  }
+                  onMouseEnter={() => onFocusHub?.(hub.id)}
+                  onFocus={() => onFocusHub?.(hub.id)}
+                  onClick={() => onFocusHub?.(isSelected ? null : hub.id)}
                   aria-pressed={isSelected}
-                  className={`pressable whitespace-nowrap rounded-full border px-3 py-1 font-mono-code text-[11px] font-medium cursor-pointer ${
+                  className={`pressable whitespace-nowrap inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono-code text-[11px] font-medium cursor-pointer ${
                     isSelected
                       ? 'border-[#38BDF8]/60 bg-[#38BDF8]/18 text-[#F0F4FA] shadow-[0_0_20px_rgba(56,189,248,0.28)]'
                       : 'border-white/12 bg-[#0C1220]/70 text-[#93A2B8] hover:border-white/30 hover:text-[#F0F4FA]'
                   }`}
                 >
-                  <span className="text-[#38BDF8] mr-1">{layer.code}</span>
-                  <span>{layer.name}</span>
+                  {hub.isOrigin && (
+                    <MapPin className="h-3 w-3 text-emerald-400" aria-hidden="true" />
+                  )}
+                  <span>{hub.label}</span>
                 </button>
               );
             })}
