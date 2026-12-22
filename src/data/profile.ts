@@ -10,7 +10,7 @@ export const profile = {
   location: 'Dakar, Sénégal',
   available: true,
   availableLabel: 'Ouvert aux stages ingénieur et missions',
-  bio: "Je suis étudiant en DIC1 Informatique à l'ESP de Dakar, après l'obtention de mon DUT en 2026. J'écris des applications web de bout en bout, du schéma PostgreSQL à l'interface React, et je les déploie sous Docker.",
+  bio: "Étudiant en cycle ingénieur (DIC1) à l'ESP de Dakar. Je conçois et développe des applications web complètes, de l'architecture back-end jusqu'à l'interface, prêtes pour la production.",
   photo: '/profile.webp',
   cv: '/cv.pdf',
   email: 'fayemohamed82@gmail.com',

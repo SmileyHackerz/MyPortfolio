@@ -16,10 +16,11 @@ export default function Projects() {
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             <h2 className="font-display text-4xl font-bold tracking-[-0.035em] leading-[1.02] text-[#F0F4FA] sm:text-5xl lg:text-6xl">
-              Projets livrés.
+              Projets{' '}
+              <span className="font-serif-italic font-normal text-[#38BDF8]">livrés.</span>
             </h2>
-            <p className="mt-4 max-w-[56ch] text-base leading-relaxed text-[#93A2B8] sm:text-lg">
-              Six applications construites pour un stage industriel, des clients à Dakar et des projets académiques. Clique sur les vues ou ouvre la fiche complète de chaque projet.
+            <p className="mt-4 max-w-[58ch] text-base leading-relaxed text-[#93A2B8] sm:text-lg">
+              Six réalisations concrètes : stage industriel, commandes clients à Dakar et projets académiques. Parcours les captures, explore l’architecture ou teste les flux en direct.
             </p>
           </div>
 
@@ -62,8 +63,26 @@ export default function Projects() {
           </LayoutGroup>
         </div>
 
-        {/* 3D Scroll-Driven Project Stages */}
-        <div className="mt-10 sm:mt-14">
+        {/* Direct Quick-Jump Index Rail */}
+        <nav
+          aria-label="Accès rapide aux projets"
+          className="mt-8 flex flex-wrap items-center gap-2 border-y border-white/8 py-3.5"
+        >
+          <span className="font-mono-code text-[11px] text-[#93A2B8] mr-1">Accès rapide :</span>
+          {visible.map((p) => (
+            <a
+              key={p.id}
+              href={`#project-${p.id}`}
+              className="pressable whitespace-nowrap rounded-full border border-white/10 bg-[#0A101E]/75 px-3 py-1 font-mono-code text-[11px] text-[#C2CEDF] hover:border-[#38BDF8]/45 hover:text-[#F0F4FA]"
+            >
+              <span className="text-[#38BDF8] mr-1.5">{p.code}</span>
+              <span>{p.short}</span>
+            </a>
+          ))}
+        </nav>
+
+        {/* 3D Scroll-Driven Interactive Project Stages */}
+        <div className="mt-6 sm:mt-8">
           {visible.map((project, i) => (
             <ProjectStage3D key={project.id} project={project} index={i} total={visible.length} />
           ))}

@@ -61,10 +61,10 @@ export default function About() {
 
           <div className="mt-7 space-y-4">
             <p className="max-w-[60ch] text-lg leading-relaxed text-[#E2EAF6] sm:text-xl">
-              Je suis Mohamed Faye, étudiant en DIC1 Informatique à l’École Supérieure Polytechnique de Dakar après mon DUT obtenu en 2026. Ce qui m’intéresse, c’est de partir d’un besoin concret sur le terrain et d’aller jusqu’à un outil utilisé en production.
+              En première année du cycle ingénieur informatique (DIC1) à l’ESP de Dakar, je développe des applications web complètes : base de données, API sécurisée, interface utilisateur et mise en production.
             </p>
             <p className="max-w-[60ch] text-base leading-relaxed text-[#93A2B8] sm:text-lg">
-              Chez Autoroutes du Sénégal, j’ai d’abord observé le poste de contrôle avec les opérateurs avant d’écrire une ligne de code. Pour le Cabinet Mame Fary et Amsa Shop, j’ai échangé directement avec la docteure et la gérante pour livrer des interfaces claires, rapides et faciles à prendre en main.
+              J’accorde autant d’importance à la compréhension du besoin qu’à la qualité du code. Chez Autoroutes du Sénégal, j’ai travaillé au contact des opérateurs du poste de contrôle avant de concevoir MCI. Pour le Cabinet Mame Fary et Amsa Shop, j’ai échangé directement avec les équipes pour livrer des outils simples et fiables au quotidien.
             </p>
           </div>
 

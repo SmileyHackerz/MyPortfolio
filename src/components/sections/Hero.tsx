@@ -1,7 +1,8 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
-import { ArrowRight, Download, Github, Linkedin, MapPin } from 'lucide-react';
+import { ArrowRight, Download, Github, Layers, Linkedin, MapPin } from 'lucide-react';
 import TiltFrame3D from '../ui/TiltFrame3D';
+import { STACK_LAYERS } from '../../data/stackLayers';
 import { profile } from '../../data/profile';
 
 const OpticalGlassStage3D = lazy(() => import('../ui/OpticalGlassStage3D'));
@@ -21,11 +22,12 @@ function formatDakarClock(date: Date): string {
 export default function Hero() {
   const reduce = useReducedMotion();
   const [clock, setClock] = useState(() => formatDakarClock(new Date()));
+  const [activeLayer, setActiveLayer] = useState<number | null>(null);
 
   const { scrollY } = useScroll();
-  // Subtle kinetic vertical parallax ("textes qui montent, qui descendent")
-  const textY = useTransform(scrollY, [0, 700], [0, -48]);
-  const portraitY = useTransform(scrollY, [0, 700], [0, 36]);
+  // Subtle kinetic vertical parallax
+  const textY = useTransform(scrollY, [0, 700], [0, -44]);
+  const portraitY = useTransform(scrollY, [0, 700], [0, 32]);
 
   useEffect(() => {
     const id = window.setInterval(() => setClock(formatDakarClock(new Date())), 1000);
@@ -37,18 +39,17 @@ export default function Hero() {
       id="home"
       className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-[#050810]"
     >
-      {/* Real-time Physically-Based Three.js Smoked Glass + Cursor Shader Particles */}
+      {/* Real-time Physically-Based 3D Full-Stack Architecture (React -> NestJS -> PostgreSQL -> Docker) */}
       <div className="absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
-        {/* Soft fallback ambient glow so frame 0 is luminous before WebGL mounts */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              'radial-gradient(58% 52% at 68% 44%, rgba(37, 99, 235, 0.22) 0%, rgba(14, 165, 233, 0.08) 38%, rgba(5, 8, 16, 0) 74%)',
+              'radial-gradient(58% 52% at 62% 44%, rgba(37, 99, 235, 0.20) 0%, rgba(14, 165, 233, 0.08) 40%, rgba(5, 8, 16, 0) 74%)',
           }}
         />
         <Suspense fallback={null}>
-          <OpticalGlassStage3D className="absolute inset-0 h-full w-full" />
+          <OpticalGlassStage3D className="absolute inset-0 h-full w-full" activeLayer={activeLayer} />
         </Suspense>
 
         {/* Cubic-eased vertical scrim melting seamlessly into #050810 */}
@@ -59,17 +60,17 @@ export default function Hero() {
               'linear-gradient(180deg, rgba(5,8,16,0.58) 0%, rgba(5,8,16,0.34) 14%, rgba(5,8,16,0.14) 32%, rgba(5,8,16,0.12) 55%, rgba(5,8,16,0.44) 74%, rgba(5,8,16,0.82) 88%, rgba(5,8,16,0.96) 96%, #050810 100%)',
           }}
         />
-        {/* Cubic-eased left readability cushion (reinforced on mobile over 3D glass) */}
+        {/* Cubic-eased left readability cushion (reinforced on mobile over 3D architecture) */}
         <div
           className="pointer-events-none absolute inset-0 bg-[#050810]/45 lg:bg-transparent"
           style={{
             backgroundImage:
-              'linear-gradient(90deg, rgba(5,8,16,0.84) 0%, rgba(5,8,16,0.70) 18%, rgba(5,8,16,0.44) 40%, rgba(5,8,16,0.14) 68%, rgba(5,8,16,0.04) 100%)',
+              'linear-gradient(90deg, rgba(5,8,16,0.86) 0%, rgba(5,8,16,0.72) 18%, rgba(5,8,16,0.42) 40%, rgba(5,8,16,0.12) 66%, rgba(5,8,16,0.03) 100%)',
           }}
         />
       </div>
 
-      {/* Top Editorial Context Line (clears 64px navbar, zero decorative AI dot) */}
+      {/* Top Editorial Context Line */}
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pt-22 sm:px-6 sm:pt-24 lg:px-8">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3.5 text-xs font-medium text-[#93A2B8]">
           <span>
@@ -82,7 +83,7 @@ export default function Hero() {
       </div>
 
       {/* Core Asymmetric 12-Col Hero Grid */}
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-8">
           {/* Left 7 Cols: Masked Kinetic Typography + Direct Conversion Actions */}
           <motion.div
@@ -116,12 +117,12 @@ export default function Hero() {
               initial={reduce ? false : { opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.3, ease }}
-              className="mt-5 max-w-[52ch] text-base leading-relaxed text-[#C2CEDF] sm:mt-6 sm:text-lg"
+              className="mt-5 max-w-[50ch] text-base leading-relaxed text-[#C2CEDF] sm:mt-6 sm:text-lg"
             >
               {profile.bio}
             </motion.p>
 
-            {/* Focused Actions: 1 dominant primary CTA + 1 quiet CV download, strictly single-line */}
+            {/* Focused Actions: 1 dominant primary CTA + 1 CV download, strictly single-line */}
             <motion.div
               initial={reduce ? false : { opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
@@ -154,7 +155,7 @@ export default function Hero() {
             </motion.div>
           </motion.div>
 
-          {/* Right 5 Cols: 3D Magnetic Smoked-Glass Portrait Card (ONLY his warm suit portrait /profile.webp!) */}
+          {/* Right 5 Cols: 3D Magnetic Smoked-Glass Portrait Card */}
           <motion.aside
             style={reduce ? undefined : { y: portraitY }}
             initial={reduce ? false : { opacity: 0, y: 30 }}
@@ -173,7 +174,6 @@ export default function Hero() {
                     fetchPriority="high"
                     className="h-full w-full object-cover object-top"
                   />
-                  {/* Eased bottom vignette for seamless transition to metadata */}
                   <div
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-0"
@@ -237,12 +237,43 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Bottom Proof Anchor + Dripping Scroll Cue */}
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pb-6 sm:px-6 sm:pb-9 lg:px-8">
+      {/* Bottom Interactive 3D Architecture Control Bar + Scroll Cue */}
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pb-6 sm:px-6 sm:pb-8 lg:px-8">
         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-4">
-          <p className="text-xs font-medium text-[#93A2B8] sm:text-[13px]">
-            6 projets livrés · Stage Autoroutes du Sénégal · {profile.availableLabel}
-          </p>
+          {/* Interactive Stack Layer Explorer (directly elevates & illuminates the matching 3D glass slab) */}
+          <div
+            className="flex flex-wrap items-center gap-2"
+            onMouseLeave={() => setActiveLayer(null)}
+          >
+            <span className="inline-flex items-center gap-1.5 font-mono-code text-[11px] font-medium text-[#93A2B8] mr-1">
+              <Layers className="h-3.5 w-3.5 text-[#38BDF8]" aria-hidden="true" />
+              <span>Stack 3D :</span>
+            </span>
+            {STACK_LAYERS.map((layer) => {
+              const isSelected = activeLayer === layer.id;
+              return (
+                <button
+                  key={layer.id}
+                  type="button"
+                  onMouseEnter={() => setActiveLayer(layer.id)}
+                  onFocus={() => setActiveLayer(layer.id)}
+                  onClick={() =>
+                    setActiveLayer((prev) => (prev === layer.id ? null : layer.id))
+                  }
+                  aria-pressed={isSelected}
+                  className={`pressable whitespace-nowrap rounded-full border px-3 py-1 font-mono-code text-[11px] font-medium cursor-pointer ${
+                    isSelected
+                      ? 'border-[#38BDF8]/60 bg-[#38BDF8]/18 text-[#F0F4FA] shadow-[0_0_20px_rgba(56,189,248,0.28)]'
+                      : 'border-white/12 bg-[#0C1220]/70 text-[#93A2B8] hover:border-white/30 hover:text-[#F0F4FA]'
+                  }`}
+                >
+                  <span className="text-[#38BDF8] mr-1">{layer.code}</span>
+                  <span>{layer.name}</span>
+                </button>
+              );
+            })}
+          </div>
+
           <a
             href="#projects"
             className="hidden sm:inline-flex items-center gap-3 whitespace-nowrap font-mono-code text-[11px] uppercase tracking-[0.18em] text-[#93A2B8] hover:text-[#F0F4FA] transition-colors"
