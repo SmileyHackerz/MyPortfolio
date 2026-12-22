@@ -1,16 +1,12 @@
-import React from 'react';
+import type { ReactNode } from 'react';
 import Navbar from './Navbar';
 import Footer from './Footer';
 
-interface LayoutProps {
-  children: React.ReactNode;
-}
-
-export default function Layout({ children }: LayoutProps) {
+export default function Layout({ children }: { children: ReactNode }) {
   return (
-    <div className="flex min-h-[100dvh] flex-col text-foreground">
+    <div className="relative min-h-[100svh] flex flex-col bg-[#050810] text-[#F0F4FA]">
       <Navbar />
-      <main className="flex-grow">
+      <main id="main-content" className="relative flex-1">
         {children}
       </main>
       <Footer />

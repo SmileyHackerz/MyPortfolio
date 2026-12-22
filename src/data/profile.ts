@@ -1,24 +1,31 @@
 export const profile = {
   firstName: 'Mohamed',
   lastName: 'Faye',
+  fullName: 'Mohamed Faye',
   title: 'Développeur full-stack',
-  tagline: 'Développement web · Réseaux · Cybersécurité',
-  status: 'Licence 3 Informatique · ESP Dakar',
+  degree: 'DIC1 Informatique',
+  degreeFull: 'Cycle Ingénieur (DIC1) · Génie Informatique',
+  school: 'École Supérieure Polytechnique (ESP), Dakar',
+  schoolShort: 'ESP Dakar',
   location: 'Dakar, Sénégal',
   available: true,
-  availableLabel: 'Ouvert aux opportunités',
-  bio: "Étudiant en Licence 3 Informatique à l'ESP de Dakar, titulaire d'un DUT Informatique. Je conçois des applications web complètes, du modèle de données à l'interface, avec une attention particulière à la sécurité et aux réseaux.",
+  availableLabel: 'Ouvert aux stages ingénieur et missions',
+  bio: "Je suis étudiant en DIC1 Informatique à l'ESP de Dakar, après l'obtention de mon DUT en 2026. J'écris des applications web de bout en bout, du schéma PostgreSQL à l'interface React, et je les déploie sous Docker.",
   photo: '/profile.webp',
-  /** Portrait noir et blanc du hero, distinct de celui de la section « À propos » */
-  portrait: '/profile-hero.webp',
   cv: '/cv.pdf',
   email: 'fayemohamed82@gmail.com',
   phone: '+221 78 525 99 28',
   phoneHref: 'tel:+221785259928',
   whatsapp: 'https://wa.me/221785259928',
+  creativePortfolio: 'https://mohamed-faye-creative.vercel.app',
+  languages: [
+    { name: 'Français', level: 'Courant' },
+    { name: 'Anglais', level: 'C1' },
+    { name: 'Wolof', level: 'Langue maternelle' },
+  ],
   socials: {
     github: 'https://github.com/SmileyHackerz',
     linkedin: 'https://www.linkedin.com/in/mohamed-faye-1420663a8',
     instagram: 'https://www.instagram.com/mouh_negro/',
   },
-};
+} as const;

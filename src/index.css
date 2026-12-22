@@ -1,184 +1,339 @@
 @import "tailwindcss";
+@import "@fontsource/space-grotesk/400.css";
+@import "@fontsource/space-grotesk/500.css";
+@import "@fontsource/space-grotesk/600.css";
+@import "@fontsource/space-grotesk/700.css";
+@import "@fontsource/instrument-serif/400-italic.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+@import "@fontsource/jetbrains-mono/600.css";
 
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-serif-accent: "Instrument Serif", Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-background: #0B0F19;
-  --color-surface: #111827;
+  /* Unified cool obsidian-slate hue family (hue ~222deg across every neutral) */
+  --color-background: #050810;
+  --color-surface: #0C1220;
+  --color-surface-raised: #121B2E;
   --color-primary: #3B82F6;
-  --color-secondary: #22C55E;
+  --color-cyan: #38BDF8;
+  --color-secondary: #10B981;
   --color-amber: #F59E0B;
-  --color-foreground: #E5E7EB;
-  --color-muted: #9CA3AF;
-  --color-border: #1F2937;
+  --color-foreground: #F0F4FA;
+  --color-muted: #93A2B8;
+  --color-border: #1C273D;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-standard: cubic-bezier(0.25, 0.1, 0.25, 1);
 }
 
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 6rem;
-  color-scheme: dark;
-}
-
+/* First rule guarantees deep obsidian ground with zero white flash */
+html,
 body {
-  background-color: var(--color-background);
-  color: var(--color-foreground);
+  background-color: #050810;
+  color: #F0F4FA;
+  margin: 0;
+  padding: 0;
+  min-height: 100svh;
+  overflow-x: clip;
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+  color-scheme: dark;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
-  caret-color: var(--color-primary);
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  caret-color: #3B82F6;
 }
 
-/* ── Surfaces navigateur ── */
 ::selection {
-  background-color: color-mix(in oklab, var(--color-primary) 70%, white);
-  color: var(--color-background);
+  background-color: #2563EB;
+  color: #FFFFFF;
 }
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: var(--color-border) transparent;
+  scrollbar-color: #1F2B44 transparent;
 }
-::-webkit-scrollbar { width: 10px; height: 10px; }
-::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #050810;
+}
 ::-webkit-scrollbar-thumb {
-  background: var(--color-border);
+  background: #1F2B44;
   border-radius: 999px;
-  border: 3px solid var(--color-background);
+  border: 2px solid #050810;
 }
-::-webkit-scrollbar-thumb:hover { background: #374151; }
+::-webkit-scrollbar-thumb:hover {
+  background: #33476E;
+}
 
+/* High-contrast accessible focus ring (WCAG 2.2 AA) */
 :focus-visible {
-  outline: 2px solid var(--color-primary);
+  outline: 2px solid #38BDF8;
   outline-offset: 3px;
   border-radius: 6px;
 }
 
-a { text-underline-offset: 0.2em; }
-
-.tabular { font-variant-numeric: tabular-nums; }
-
-/* ── Environnement : champ d'étoiles fixe derrière toute la page ── */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background-image:
-    radial-gradient(1.2px 1.2px at 12% 18%, rgba(226, 232, 240, 0.55), transparent 100%),
-    radial-gradient(1px 1px at 27% 62%, rgba(59, 130, 246, 0.6), transparent 100%),
-    radial-gradient(1.4px 1.4px at 41% 9%, rgba(226, 232, 240, 0.4), transparent 100%),
-    radial-gradient(1px 1px at 58% 74%, rgba(226, 232, 240, 0.45), transparent 100%),
-    radial-gradient(1.1px 1.1px at 69% 28%, rgba(34, 197, 94, 0.5), transparent 100%),
-    radial-gradient(1px 1px at 81% 55%, rgba(226, 232, 240, 0.4), transparent 100%),
-    radial-gradient(1.3px 1.3px at 90% 12%, rgba(226, 232, 240, 0.5), transparent 100%),
-    radial-gradient(1px 1px at 8% 84%, rgba(59, 130, 246, 0.45), transparent 100%),
-    radial-gradient(1px 1px at 34% 38%, rgba(226, 232, 240, 0.3), transparent 100%),
-    radial-gradient(1px 1px at 74% 91%, rgba(226, 232, 240, 0.35), transparent 100%);
-  background-repeat: repeat;
-  background-size: 620px 620px;
+.font-display {
+  font-family: var(--font-display);
+}
+.font-serif-italic {
+  font-family: var(--font-serif-accent);
+  font-style: italic;
+}
+.font-mono-code {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums slashed-zero;
+  font-feature-settings: "zero" 1;
+}
+.tabular {
+  font-variant-numeric: tabular-nums slashed-zero;
+  font-feature-settings: "zero" 1;
+}
+.hang-quotes {
+  hanging-punctuation: first last;
 }
 
-#root { position: relative; z-index: 1; }
+/* Skip to main content link for keyboard and screen reader users */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  border-radius: 999px;
+  background: #F0F4FA;
+  color: #050810;
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition: top 180ms var(--ease-out-strong);
+}
+.skip-link:focus {
+  top: 1rem;
+}
 
-/* ── Matière : panneaux et tuiles du monde spatial ── */
-.panel {
+/* MotionSites smoked glass slab with hairline specular rim */
+.glass-slab {
   position: relative;
   border-radius: 1.5rem;
-  border: 1px solid rgb(255 255 255 / 0.08);
   background:
-    linear-gradient(180deg, rgb(255 255 255 / 0.045) 0%, rgb(255 255 255 / 0.012) 40%, rgb(255 255 255 / 0) 100%),
-    rgb(17 24 39 / 0.55);
+    linear-gradient(180deg, rgba(240, 244, 250, 0.055) 0%, rgba(240, 244, 250, 0.015) 45%, rgba(240, 244, 250, 0.005) 100%),
+    rgba(11, 18, 32, 0.72);
+  border: 1px solid rgba(186, 208, 255, 0.11);
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.07),
-    0 28px 70px -40px rgb(0 0 0 / 0.9);
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 24px 64px -24px rgba(3, 8, 20, 0.85);
 }
 
-.tile {
-  display: flex;
+/* Liquid-metal sheen button (adapted from MotionSites agent-wave.md) */
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  white-space: nowrap;
+  transition:
+    transform 160ms var(--ease-out-strong),
+    box-shadow 260ms ease,
+    border-color 240ms ease,
+    background-color 240ms ease;
+}
+.btn-sheen:active {
+  transform: scale(0.975);
+}
+.btn-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 22%, rgba(255, 255, 255, 0.34) 48%, transparent 74%);
+  transform: translateX(-130%);
+  pointer-events: none;
+  transition: transform 620ms var(--ease-out-expo);
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-sheen:hover::after,
+  .btn-sheen:focus-visible::after {
+    transform: translateX(130%);
+  }
+}
+
+/* Text-roll primary CTA (MotionSites surfaces-and-buttons.md) */
+.btn-roll {
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  border-radius: 0.75rem;
-  border: 1px solid rgb(255 255 255 / 0.09);
-  background: linear-gradient(180deg, rgb(255 255 255 / 0.06), rgb(255 255 255 / 0.015));
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08);
+  gap: 12px;
+  padding: 6px 6px 6px 22px;
+  border-radius: 999px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform 150ms var(--ease-out-strong),
+    box-shadow 260ms ease,
+    background-color 220ms ease;
+}
+.btn-roll:active {
+  transform: scale(0.97);
+}
+.btn-roll__label {
+  display: block;
+  height: 20px;
+  overflow: hidden;
+  line-height: 20px;
+}
+.btn-roll__inner {
+  display: flex;
+  flex-direction: column;
+  transition: transform 440ms var(--ease-standard);
+}
+.btn-roll__inner > span {
+  display: block;
+  height: 20px;
+  line-height: 20px;
+  white-space: nowrap;
+}
+.btn-roll__chip {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.btn-roll__chip svg {
+  transition: transform 440ms var(--ease-standard);
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-roll:hover .btn-roll__inner,
+  .btn-roll:focus-visible .btn-roll__inner {
+    transform: translateY(-50%);
+  }
+  .btn-roll:hover .btn-roll__chip svg,
+  .btn-roll:focus-visible .btn-roll__chip svg {
+    transform: rotate(-45deg);
+  }
 }
 
-/* Trame technique des panneaux, comme un fond de schéma */
-.schematic {
-  background-image: radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.05) 1px, transparent 0);
-  background-size: 22px 22px;
+/* Tactile press utility */
+.pressable {
+  transition:
+    transform 150ms var(--ease-out-strong),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+}
+.pressable:active {
+  transform: scale(0.97);
 }
 
-/* Filet qui s'éteint sur les bords */
-.hairline {
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.14) 20%, rgb(255 255 255 / 0.14) 80%, transparent);
-}
-
-/* ── Grain fixe, jamais sur un conteneur qui scrolle ── */
+/* Subtle fixed film grain */
 .grain {
   position: fixed;
   inset: 0;
   z-index: 60;
   pointer-events: none;
-  /* Pas de mix-blend-mode : mélanger un calque plein écran à chaque image coûte
-     autant que tout le reste de la page réuni. L'opacité seule donne le même grain. */
-  opacity: 0.05;
-  /* Bruit pré-calculé en PNG : pas de filtre SVG à rasteriser, couche promue et peinte une fois */
+  opacity: 0.045;
   transform: translateZ(0);
   background-image: url('/grain.png');
   background-size: 96px 96px;
 }
 
-/* ── Nappe de couleur d'une scène projet ── */
-.scene-wash {
+/* Dual kinetic tech marquee */
+@keyframes marqueeLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+@keyframes marqueeRight {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+.marquee-track-left {
+  display: flex;
+  width: max-content;
+  animation: marqueeLeft 38s linear infinite;
+  will-change: transform;
+}
+.marquee-track-right {
+  display: flex;
+  width: max-content;
+  animation: marqueeRight 44s linear infinite;
+  will-change: transform;
+}
+.marquee-wrap:hover .marquee-track-left,
+.marquee-wrap:hover .marquee-track-right {
+  animation-play-state: paused;
+}
+
+/* Scroll cue drip bead */
+@keyframes heroDrip {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(260%);
+  }
+}
+.hero-drip-bead {
+  animation: heroDrip 1.7s cubic-bezier(0.6, 0, 0.4, 1) infinite;
+}
+
+/* Spotlight radial glow on glass cards (mouse driven via CSS custom vars) */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+.spotlight-card::before {
+  content: "";
   position: absolute;
-  /* Plus de débord : sans rotation, la nappe n'a pas besoin de dépasser le cadre */
   inset: 0;
-  /* Dégradés déjà doux : pas de filter blur, trop coûteux sur six scènes empilées */
-  background:
-    radial-gradient(60% 65% at var(--wash-x, 22%) var(--wash-y, 42%), color-mix(in oklab, var(--wash-a) 55%, transparent) 0%, transparent 70%),
-    radial-gradient(55% 60% at 78% 62%, color-mix(in oklab, var(--wash-b) 50%, transparent) 0%, transparent 68%),
-    radial-gradient(75% 55% at 50% 110%, color-mix(in oklab, var(--wash-a) 30%, var(--wash-b) 30%) 0%, transparent 65%);
-  opacity: 0.7;
-  contain: paint;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    320px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(56, 189, 248, 0.14),
+    rgba(59, 130, 246, 0.06) 42%,
+    transparent 74%
+  );
+  transition: opacity 280ms ease;
 }
-
-@media (prefers-reduced-motion: no-preference) {
-  /* Pas d'animation sur la nappe : une couche animée de cette taille force le
-     navigateur à promouvoir tout ce qui la recouvre, soit des textures de la
-     hauteur de la page entière. Mesuré : 347 Mo de textures contre 74 Mo ici. */
-}
-
-/* ── Balayage lent d'une ligne de lecture sur les panneaux techniques ── */
-@media (prefers-reduced-motion: no-preference) {
-  .scan[data-active="true"]::after {
-    content: "";
-    position: absolute;
-    inset-inline: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgb(59 130 246 / 0.5), transparent);
-    animation: scan-sweep 7s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-    pointer-events: none;
+@media (hover: hover) and (pointer: fine) {
+  .spotlight-card:hover::before {
+    opacity: 1;
   }
 }
 
-@keyframes scan-sweep {
-  0% { top: 0; opacity: 0; }
-  12% { opacity: 1; }
-  88% { opacity: 1; }
-  100% { top: 100%; opacity: 0; }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track-left,
+  .marquee-track-right,
+  .hero-drip-bead {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
     transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }

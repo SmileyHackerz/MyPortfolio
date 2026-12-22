@@ -1,88 +1,96 @@
 export interface Skill {
   name: string;
-  /** Slug du logo dans TechLogo ; absent quand la techno n'a pas de logo propre */
   logo?: string;
 }
 
 export interface SkillCategory {
   id: string;
   title: string;
-  /** Une phrase de contexte */
   description: string;
   skills: Skill[];
 }
 
 export const skillsData: SkillCategory[] = [
   {
-    id: 'languages',
-    title: 'Langages',
-    description: 'Du bas niveau au web.',
+    id: 'frontend',
+    title: 'Frontend & Motion',
+    description: 'Interfaces rapides, typées et accessibles.',
     skills: [
+      { name: 'React', logo: 'react' },
       { name: 'TypeScript', logo: 'typescript' },
-      { name: 'JavaScript', logo: 'javascript' },
-      { name: 'PHP', logo: 'php' },
-      { name: 'Python', logo: 'python' },
-      { name: 'C', logo: 'c' },
-      { name: 'Java', logo: 'openjdk' },
+      { name: 'Tailwind CSS', logo: 'tailwindcss' },
+      { name: 'Vite', logo: 'vite' },
+      { name: 'Three.js', logo: 'threedotjs' },
       { name: 'HTML', logo: 'html5' },
       { name: 'CSS', logo: 'css' },
     ],
   },
   {
-    id: 'frontend',
-    title: 'Frontend',
-    description: 'Interfaces rapides, typées et responsives.',
-    skills: [
-      { name: 'React', logo: 'react' },
-      { name: 'Tailwind CSS', logo: 'tailwindcss' },
-      { name: 'Vite', logo: 'vite' },
-      { name: 'Three.js', logo: 'threedotjs' },
-    ],
-  },
-  {
     id: 'backend',
-    title: 'Backend',
-    description: 'APIs structurées et sécurisées.',
+    title: 'Backend & API',
+    description: 'Logique métier, authentification et contrôle des rôles.',
     skills: [
       { name: 'NestJS', logo: 'nestjs' },
       { name: 'Prisma', logo: 'prisma' },
       { name: 'JWT', logo: 'jsonwebtokens' },
+      { name: 'PHP', logo: 'php' },
       { name: 'API REST' },
     ],
   },
   {
     id: 'database',
-    title: 'Bases de données',
-    description: 'Modélisation et requêtes.',
+    title: 'Données & Modélisation',
+    description: 'Schémas relationnels, requêtes et UML.',
     skills: [
       { name: 'PostgreSQL', logo: 'postgresql' },
       { name: 'MySQL', logo: 'mysql' },
       { name: 'SQL' },
+      { name: 'UML' },
+    ],
+  },
+  {
+    id: 'languages',
+    title: 'Langages',
+    description: 'Du langage C jusqu’au web et à Python.',
+    skills: [
+      { name: 'TypeScript', logo: 'typescript' },
+      { name: 'JavaScript', logo: 'javascript' },
+      { name: 'Python', logo: 'python' },
+      { name: 'Java', logo: 'openjdk' },
+      { name: 'C', logo: 'c' },
+      { name: 'PHP', logo: 'php' },
     ],
   },
   {
     id: 'tools',
-    title: 'Outils',
-    description: 'Du poste de dev à la prod.',
+    title: 'Outils & Production',
+    description: 'Conteneurs, versioning et environnement Linux.',
     skills: [
       { name: 'Docker', logo: 'docker' },
       { name: 'Git', logo: 'git' },
       { name: 'GitHub', logo: 'github' },
       { name: 'Linux', logo: 'linux' },
       { name: 'Bash', logo: 'gnubash' },
-      { name: 'UML' },
+      { name: 'GitLab' },
     ],
   },
-  {
-    id: 'network',
-    title: 'Réseaux',
-    description: 'Routage, services et protocoles.',
-    skills: [
-      { name: 'DHCP' },
-      { name: 'DNS' },
-      { name: 'SSH' },
-      { name: 'HTTP / HTTPS' },
-      { name: 'Routage & commutation' },
-    ],
-  },
+];
+
+export const marqueeSkills: Skill[] = [
+  { name: 'React', logo: 'react' },
+  { name: 'TypeScript', logo: 'typescript' },
+  { name: 'NestJS', logo: 'nestjs' },
+  { name: 'PostgreSQL', logo: 'postgresql' },
+  { name: 'Docker', logo: 'docker' },
+  { name: 'Prisma', logo: 'prisma' },
+  { name: 'Tailwind CSS', logo: 'tailwindcss' },
+  { name: 'Three.js', logo: 'threedotjs' },
+  { name: 'Vite', logo: 'vite' },
+  { name: 'Python', logo: 'python' },
+  { name: 'PHP', logo: 'php' },
+  { name: 'MySQL', logo: 'mysql' },
+  { name: 'Linux', logo: 'linux' },
+  { name: 'Git', logo: 'git' },
+  { name: 'Java', logo: 'openjdk' },
+  { name: 'C', logo: 'c' },
 ];

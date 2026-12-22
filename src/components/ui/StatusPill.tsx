@@ -1,22 +1,36 @@
-import type { ProjectStatus } from '../../data/projects';
-import { statusLabel } from '../../data/projects';
+import { CheckCircle2, Clock, Code2, ShieldCheck } from 'lucide-react';
+import { statusLabel, type ProjectStatus } from '../../data/projects';
 
-const tone: Record<ProjectStatus, { dot: string; text: string; ring: string }> = {
-  online: { dot: 'bg-secondary shadow-[0_0_10px_rgba(34,197,94,0.8)]', text: 'text-secondary', ring: 'border-secondary/30' },
-  internal: { dot: 'bg-amber shadow-[0_0_10px_rgba(245,158,11,0.8)]', text: 'text-amber', ring: 'border-amber/30' },
-  soon: { dot: 'bg-primary shadow-[0_0_10px_rgba(59,130,246,0.8)]', text: 'text-primary', ring: 'border-primary/30' },
-  code: { dot: 'bg-foreground/80', text: 'text-foreground/80', ring: 'border-white/15' },
+const meta: Record<
+  ProjectStatus,
+  { Icon: typeof CheckCircle2; tone: string }
+> = {
+  online: {
+    Icon: CheckCircle2,
+    tone: 'border-emerald-400/25 bg-emerald-400/10 text-emerald-300',
+  },
+  internal: {
+    Icon: ShieldCheck,
+    tone: 'border-amber-400/25 bg-amber-400/10 text-amber-300',
+  },
+  soon: {
+    Icon: Clock,
+    tone: 'border-sky-400/25 bg-sky-400/10 text-sky-300',
+  },
+  code: {
+    Icon: Code2,
+    tone: 'border-blue-400/25 bg-blue-400/10 text-blue-300',
+  },
 };
 
-/** État réel d'un projet : la LED porte une vraie information, jamais décorative. */
-export default function StatusPill({ status, className = '' }: { status: ProjectStatus; className?: string }) {
-  const t = tone[status];
+export default function StatusPill({ status }: { status: ProjectStatus }) {
+  const { Icon, tone } = meta[status];
   return (
     <span
-      className={`inline-flex items-center gap-2 rounded-full border bg-background/60 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.16em] ${t.text} ${t.ring} ${className}`}
+      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1 font-mono-code text-[11px] font-medium ${tone}`}
     >
-      <span className={`h-1.5 w-1.5 rounded-full ${t.dot}`} aria-hidden />
-      {statusLabel[status]}
+      <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+      <span>{statusLabel[status]}</span>
     </span>
   );
 }
