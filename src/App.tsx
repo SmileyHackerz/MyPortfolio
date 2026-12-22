@@ -32,7 +32,6 @@ export default function App() {
 
   return (
     <>
-      <div className="grain" aria-hidden="true" />
       {!booted && <BootSequence onDone={finishBoot} />}
       {route.kind === 'project' ? (
         <Suspense fallback={<div className="min-h-[100svh] bg-[#050810]" aria-busy="true" />}>

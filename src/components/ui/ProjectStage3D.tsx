@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -78,24 +78,12 @@ interface ProjectStage3DProps {
 }
 
 export default function ProjectStage3D({ project, index, total }: ProjectStage3DProps) {
-  const cardRef = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
 
   const hasScreens = project.screens.length > 0;
   const [mode, setMode] = useState<StageMode>(hasScreens ? 'preview' : 'demo');
   const [screenIdx, setScreenIdx] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
-
-  const { scrollYProgress } = useScroll({
-    target: cardRef,
-    offset: ['start end', 'end start'],
-  });
-
-  // Smooth scroll-linked 3D depth entry & counterpoint vertical motion
-  const stageScale = useTransform(scrollYProgress, [0, 0.28, 0.72, 1], [0.95, 1, 1, 0.97]);
-  const stageRotateX = useTransform(scrollYProgress, [0, 0.3, 0.75, 1], [6, 0, 0, -3.5]);
-  const copyY = useTransform(scrollYProgress, [0, 0.5, 1], [24, 0, -20]);
-  const mediaY = useTransform(scrollYProgress, [0, 0.5, 1], [-14, 0, 14]);
 
   const activeScreen = project.screens[screenIdx] ?? project.screens[0];
   const reversed = index % 2 === 1;
@@ -120,21 +108,14 @@ export default function ProjectStage3D({ project, index, total }: ProjectStage3D
   return (
     <article
       id={`project-${project.id}`}
-      ref={cardRef}
-      style={{ perspective: 1200 }}
       className="relative scroll-mt-24 py-7 sm:py-10"
     >
       <motion.div
-        style={
-          reduce
-            ? undefined
-            : {
-                scale: stageScale,
-                rotateX: stageRotateX,
-                transformStyle: 'preserve-3d',
-              }
-        }
-        className="glass-slab relative overflow-hidden p-5 sm:p-8 lg:p-10 will-change-transform"
+        initial={reduce ? false : { opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 'some' }}
+        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+        className="glass-slab relative overflow-hidden p-5 sm:p-8 lg:p-10"
       >
         {/* Subtle per-project tinted ambient light */}
         <div
@@ -147,8 +128,7 @@ export default function ProjectStage3D({ project, index, total }: ProjectStage3D
 
         <div className="relative z-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Interactive 3D Floating Studio Display (7 columns) */}
-          <motion.div
-            style={reduce ? undefined : { y: mediaY }}
+          <div
             className={`lg:col-span-7 ${reversed ? 'lg:order-2' : 'lg:order-1'}`}
           >
             <TiltFrame3D maxTilt={4}>
@@ -256,7 +236,7 @@ export default function ProjectStage3D({ project, index, total }: ProjectStage3D
                             type="button"
                             onClick={() => stepScreen(-1)}
                             aria-label={`Vue précédente de ${project.short}`}
-                            className="pressable absolute left-2.5 top-1/2 -translate-y-1/2 inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/18 bg-[#050810]/75 text-[#F0F4FA] opacity-85 backdrop-blur-md transition-opacity hover:border-[#38BDF8]/60 hover:opacity-100 cursor-pointer"
+                            className="pressable absolute left-2.5 top-1/2 -translate-y-1/2 inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/18 bg-[#050810]/85 text-[#F0F4FA] opacity-85 transition-opacity hover:border-[#38BDF8]/60 hover:opacity-100 cursor-pointer"
                           >
                             <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                           </button>
@@ -264,7 +244,7 @@ export default function ProjectStage3D({ project, index, total }: ProjectStage3D
                             type="button"
                             onClick={() => stepScreen(1)}
                             aria-label={`Vue suivante de ${project.short}`}
-                            className="pressable absolute right-2.5 top-1/2 -translate-y-1/2 inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/18 bg-[#050810]/75 text-[#F0F4FA] opacity-85 backdrop-blur-md transition-opacity hover:border-[#38BDF8]/60 hover:opacity-100 cursor-pointer"
+                            className="pressable absolute right-2.5 top-1/2 -translate-y-1/2 inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/18 bg-[#050810]/85 text-[#F0F4FA] opacity-85 transition-opacity hover:border-[#38BDF8]/60 hover:opacity-100 cursor-pointer"
                           >
                             <ChevronRight className="h-4 w-4" aria-hidden="true" />
                           </button>
@@ -311,11 +291,10 @@ export default function ProjectStage3D({ project, index, total }: ProjectStage3D
                 </button>
               </div>
             )}
-          </motion.div>
+          </div>
 
           {/* Project Story & Direct Actions (5 columns) */}
-          <motion.div
-            style={reduce ? undefined : { y: copyY }}
+          <div
             className={`space-y-5 lg:col-span-5 ${reversed ? 'lg:order-1' : 'lg:order-2'}`}
           >
             <div className="flex flex-wrap items-center justify-between gap-2.5">
@@ -389,7 +368,7 @@ export default function ProjectStage3D({ project, index, total }: ProjectStage3D
                 </a>
               )}
             </div>
-          </motion.div>
+          </div>
         </div>
       </motion.div>
 

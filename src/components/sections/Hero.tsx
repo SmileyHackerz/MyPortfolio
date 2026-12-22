@@ -17,6 +17,22 @@ function formatDakarClock(date: Date): string {
   }).format(date);
 }
 
+/** Isolated clock leaf so Hero never re-renders once per second */
+function DakarClock() {
+  const [clock, setClock] = useState(() => formatDakarClock(new Date()));
+
+  useEffect(() => {
+    const id = window.setInterval(() => setClock(formatDakarClock(new Date())), 1000);
+    return () => window.clearInterval(id);
+  }, []);
+
+  return (
+    <span className="font-mono-code text-[11px] text-[#93A2B8]">
+      Dakar · {clock} GMT
+    </span>
+  );
+}
+
 interface HeroProps {
   focusedHubId?: string | null;
   onFocusHub?: (id: string | null) => void;
@@ -24,16 +40,11 @@ interface HeroProps {
 
 export default function Hero({ focusedHubId = null, onFocusHub }: HeroProps) {
   const reduce = useReducedMotion();
-  const [clock, setClock] = useState(() => formatDakarClock(new Date()));
+  const [pinnedHubId, setPinnedHubId] = useState<string | null>(null);
 
   const { scrollY } = useScroll();
-  const textY = useTransform(scrollY, [0, 700], [0, -44]);
-  const portraitY = useTransform(scrollY, [0, 700], [0, 32]);
-
-  useEffect(() => {
-    const id = window.setInterval(() => setClock(formatDakarClock(new Date())), 1000);
-    return () => window.clearInterval(id);
-  }, []);
+  const textY = useTransform(scrollY, [0, 700], [0, -36]);
+  const portraitY = useTransform(scrollY, [0, 700], [0, 26]);
 
   return (
     <section
@@ -56,9 +67,7 @@ export default function Hero({ focusedHubId = null, onFocusHub }: HeroProps) {
           <span>
             {profile.degree} · {profile.schoolShort}
           </span>
-          <span className="font-mono-code text-[11px] text-[#93A2B8]">
-            Dakar · {clock} GMT
-          </span>
+          <DakarClock />
         </div>
       </div>
 
@@ -127,7 +136,7 @@ export default function Hero({ focusedHubId = null, onFocusHub }: HeroProps) {
               <a
                 href={profile.cv}
                 download="CV-Mohamed-Faye-DIC1-ESP.pdf"
-                className="btn-sheen inline-flex h-[46px] items-center gap-2 rounded-full border border-white/16 bg-[#0C1220]/75 px-5 text-sm font-semibold text-[#F0F4FA] backdrop-blur-md hover:border-white/35 hover:bg-[#121B2E]"
+                className="btn-sheen inline-flex h-[46px] items-center gap-2 rounded-full border border-white/16 bg-[#0C1220]/90 px-5 text-sm font-semibold text-[#F0F4FA] hover:border-white/35 hover:bg-[#121B2E]"
               >
                 <Download className="h-4 w-4" aria-hidden="true" />
                 <span>Télécharger le CV</span>
@@ -144,7 +153,7 @@ export default function Hero({ focusedHubId = null, onFocusHub }: HeroProps) {
             className="mx-auto w-full max-w-[340px] sm:max-w-[368px] lg:col-span-5 lg:mx-0 lg:justify-self-end"
           >
             <TiltFrame3D maxTilt={6.5}>
-              <div className="glass-slab p-3 backdrop-blur-xl">
+              <div className="glass-slab p-3">
                 <div className="relative aspect-[512/593] w-full overflow-hidden rounded-[18px] bg-[#0B1120]">
                   <img
                     src={profile.photo}
@@ -222,7 +231,9 @@ export default function Hero({ focusedHubId = null, onFocusHub }: HeroProps) {
         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-4">
           <div
             className="flex flex-wrap items-center gap-2"
-            onMouseLeave={() => onFocusHub?.(null)}
+            onMouseLeave={() => {
+              if (!pinnedHubId) onFocusHub?.(null);
+            }}
           >
             <span className="inline-flex items-center gap-1.5 font-mono-code text-[11px] font-medium text-[#93A2B8] mr-1">
               <Globe2 className="h-3.5 w-3.5 text-[#38BDF8]" aria-hidden="true" />
@@ -234,14 +245,19 @@ export default function Hero({ focusedHubId = null, onFocusHub }: HeroProps) {
                 <button
                   key={hub.id}
                   type="button"
-                  onMouseEnter={() => onFocusHub?.(hub.id)}
-                  onFocus={() => onFocusHub?.(hub.id)}
-                  onClick={() => onFocusHub?.(isSelected ? null : hub.id)}
+                  onMouseEnter={() => {
+                    if (!pinnedHubId) onFocusHub?.(hub.id);
+                  }}
+                  onClick={() => {
+                    const next = pinnedHubId === hub.id ? null : hub.id;
+                    setPinnedHubId(next);
+                    onFocusHub?.(next);
+                  }}
                   aria-pressed={isSelected}
                   className={`pressable whitespace-nowrap inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono-code text-[11px] font-medium cursor-pointer ${
                     isSelected
                       ? 'border-[#38BDF8]/60 bg-[#38BDF8]/18 text-[#F0F4FA] shadow-[0_0_20px_rgba(56,189,248,0.28)]'
-                      : 'border-white/12 bg-[#0C1220]/70 text-[#93A2B8] hover:border-white/30 hover:text-[#F0F4FA]'
+                      : 'border-white/12 bg-[#0C1220]/85 text-[#93A2B8] hover:border-white/30 hover:text-[#F0F4FA]'
                   }`}
                 >
                   {hub.isOrigin && (

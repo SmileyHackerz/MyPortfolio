@@ -93,8 +93,6 @@ export default function ProjectPage({ id }: { id: string }) {
 
   return (
     <main className="relative min-h-[100svh] bg-[#050810] text-[#F0F4FA]">
-      <div className="grain" aria-hidden="true" />
-
       {/* Project ambient radial wash */}
       <div
         aria-hidden="true"

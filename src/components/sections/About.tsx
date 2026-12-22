@@ -146,7 +146,7 @@ export default function About() {
                       {profile.degree} · {profile.schoolShort}
                     </p>
                   </div>
-                  <span className="inline-flex items-center gap-1 rounded-full border border-white/16 bg-[#050810]/75 px-2.5 py-1 font-mono-code text-[11px] text-[#E2EAF6] backdrop-blur-md">
+                  <span className="inline-flex items-center gap-1 rounded-full border border-white/16 bg-[#050810]/85 px-2.5 py-1 font-mono-code text-[11px] text-[#E2EAF6]">
                     <MapPin className="h-3 w-3 text-[#38BDF8]" aria-hidden="true" />
                     <span>Dakar</span>
                   </span>

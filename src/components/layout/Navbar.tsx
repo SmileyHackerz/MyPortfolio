@@ -14,29 +14,39 @@ const navLinks = [
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [progress, setProgress] = useState(0);
   const [active, setActive] = useState('');
   const { scrollY, scrollYProgress } = useScroll();
 
+  // Only toggles boolean once when crossing 36px (zero per-frame React re-renders!)
   useMotionValueEvent(scrollY, 'change', (latest) => {
-    setScrolled(latest > 36);
+    const next = latest > 36;
+    setScrolled((prev) => (prev === next ? prev : next));
   });
 
-  useMotionValueEvent(scrollYProgress, 'change', (latest) => {
-    setProgress(latest);
-    let current = '';
-    for (const link of navLinks) {
-      const el = document.getElementById(link.id);
-      if (el && el.getBoundingClientRect().top <= 180) {
-        current = link.id;
-      }
-    }
-    const contactEl = document.getElementById('contact');
-    if (contactEl && contactEl.getBoundingClientRect().top <= 240) {
-      current = 'contact';
-    }
-    setActive((prev) => (prev === current ? prev : current));
-  });
+  // Zero-layout-reflow IntersectionObserver for active section highlighting
+  useEffect(() => {
+    const ids = ['home', ...navLinks.map((l) => l.id), 'contact'];
+    const elements = ids
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            setActive(id === 'home' ? '' : id);
+          }
+        }
+      },
+      { rootMargin: '-28% 0px -60% 0px', threshold: 0 },
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -61,10 +71,10 @@ export default function Navbar() {
       </a>
 
       <header
-        className={`fixed inset-x-0 top-0 z-50 h-16 border-b backdrop-blur-xl transition-colors duration-300 ${
+        className={`fixed inset-x-0 top-0 z-50 h-16 border-b backdrop-blur-lg transition-colors duration-300 ${
           scrolled
-            ? 'border-white/10 bg-[#050810]/86'
-            : 'border-white/[0.06] bg-[#050810]/55'
+            ? 'border-white/10 bg-[#050810]/90'
+            : 'border-white/[0.06] bg-[#050810]/65'
         }`}
       >
         <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
@@ -89,7 +99,7 @@ export default function Navbar() {
           {/* Desktop Navigation */}
           <nav
             aria-label="Navigation principale"
-            className="hidden lg:flex items-center gap-1 rounded-full border border-white/10 bg-[#0C1220]/70 p-1"
+            className="hidden lg:flex items-center gap-1 rounded-full border border-white/10 bg-[#0C1220]/75 p-1"
           >
             {navLinks.map((link) => {
               const isActive = active === link.id;
@@ -105,7 +115,7 @@ export default function Navbar() {
                   {isActive && (
                     <motion.span
                       layoutId="nav-active-pill"
-                      transition={{ duration: 0.28, ease: [0.23, 1, 0.32, 1] }}
+                      transition={{ duration: 0.24, ease: [0.23, 1, 0.32, 1] }}
                       className="absolute inset-0 rounded-full bg-[#F0F4FA]"
                     />
                   )}
@@ -139,16 +149,16 @@ export default function Navbar() {
           </div>
         </div>
 
-        {/* Scroll Progress Hairline */}
+        {/* Pure GPU Scroll Progress Hairline (zero React re-renders) */}
         <div aria-hidden="true" className="absolute bottom-0 left-0 h-[2px] w-full bg-white/[0.06]">
-          <div
-            className="h-full bg-gradient-to-r from-[#2563EB] to-[#38BDF8] transition-[width] duration-75"
-            style={{ width: `${Math.round(progress * 100)}%` }}
+          <motion.div
+            className="h-full w-full origin-left bg-gradient-to-r from-[#2563EB] to-[#38BDF8]"
+            style={{ scaleX: scrollYProgress }}
           />
         </div>
       </header>
 
-      {/* Mobile Navigation Drawer (direct keyed children for AnimatePresence unmount) */}
+      {/* Mobile Navigation Drawer */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
@@ -158,7 +168,7 @@ export default function Navbar() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.18 }}
             onClick={() => setMenuOpen(false)}
-            className="fixed inset-0 z-40 bg-[#050810]/70 backdrop-blur-md lg:hidden"
+            className="fixed inset-0 z-40 bg-[#050810]/75 backdrop-blur-sm lg:hidden"
             aria-hidden="true"
           />
         )}
@@ -167,11 +177,11 @@ export default function Navbar() {
             key="mobile-nav-drawer"
             id="mobile-nav-drawer"
             aria-label="Menu mobile"
-            initial={{ opacity: 0, y: -12 }}
+            initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
+            exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
-            className="glass-slab fixed inset-x-4 top-20 z-50 p-3 backdrop-blur-2xl lg:hidden"
+            className="glass-slab fixed inset-x-4 top-20 z-50 p-3 lg:hidden"
           >
             <ul className="space-y-1">
               {navLinks.map((link) => (

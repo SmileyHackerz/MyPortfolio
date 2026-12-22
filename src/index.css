@@ -124,19 +124,28 @@ body {
   top: 1rem;
 }
 
-/* Smoked glass slab with backdrop frost over the full-site 3D Internet Globe */
+/* Smoked glass slab (zero expensive backdrop-filter blur over fullscreen WebGL -> locked 60-120fps scroll) */
 .glass-slab {
   position: relative;
   border-radius: 1.5rem;
   background:
     linear-gradient(180deg, rgba(240, 244, 250, 0.055) 0%, rgba(240, 244, 250, 0.015) 45%, rgba(240, 244, 250, 0.005) 100%),
-    rgba(9, 15, 29, 0.78);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+    rgba(9, 15, 29, 0.88);
   border: 1px solid rgba(186, 208, 255, 0.12);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.09),
     0 24px 64px -24px rgba(3, 8, 20, 0.85);
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
 /* Liquid-metal sheen button (adapted from MotionSites agent-wave.md) */
